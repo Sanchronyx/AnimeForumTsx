@@ -73,7 +73,7 @@ const Navbar: React.FC<NavbarProps> = ({ user, setUser, onLoginClick }) => {
       return;
     }
     try {
-      const res = await fetch("http://localhost:5000/feedback/submit", {
+      const res = await fetch(`${import.meta.env.VITE_BACKEND_URL || "http://localhost:5000"}/feedback/submit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

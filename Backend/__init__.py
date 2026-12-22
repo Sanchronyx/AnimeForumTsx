@@ -21,24 +21,12 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object('config.Config')
 
-    # === Core App Config ===
-    app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('SQLALCHEMY_DATABASE_URI')
-    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'supersecretkey')
-    app.config['MAIL_SERVER'] = os.getenv('MAIL_SERVER', 'smtp.gmail.com')
-    app.config['MAIL_PORT'] = int(os.getenv('MAIL_PORT', 587))
-    app.config['MAIL_USE_TLS'] = os.getenv('MAIL_USE_TLS', 'True') == 'True'
-    app.config['MAIL_USE_SSL'] = os.getenv('MAIL_USE_SSL', 'False') == 'True'
-    app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
-    app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
-    app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_DEFAULT_SENDER')
-
     # === Session and Cookie Fixes ===
     app.config['SESSION_TYPE'] = 'filesystem'
     app.config['SESSION_PERMANENT'] = True
     app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=7)
     app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
     app.config['SESSION_COOKIE_SECURE'] = False  # Set True only in production with HTTPS
-    app.config['SESSION_COOKIE_DOMAIN'] = 'localhost'
 
     db.init_app(app)
     bcrypt.init_app(app)
@@ -49,8 +37,6 @@ def create_app():
     "http://127.0.0.1:5173",
     r"https://anime-forum-tsx-wrrp.*\.vercel\.app"])
 
-    from .routes.debug import debug_bp
-    app.register_blueprint(debug_bp)
 
     login_manager = LoginManager()
     login_manager.init_app(app)
@@ -86,8 +72,6 @@ def create_app():
     from .routes.friendship import friendship_bp
     from .routes.search import search_bp
     
-    from .routes.test_mail import mail_debug_bp #############
-    app.register_blueprint(mail_debug_bp)
 
     app.register_blueprint(home_bp)
     app.register_blueprint(anime_bp)
@@ -104,10 +88,6 @@ def create_app():
     app.register_blueprint(report_bp)
     app.register_blueprint(friendship_bp)
     app.register_blueprint(search_bp)
-
-    print("\n🔧 REGISTERED ROUTES:")
-    for rule in app.url_map.iter_rules():
-        print(f"📍 {rule.endpoint}: {rule}")
 
     @app.cli.command("fetch-anime")
     def fetch_anime_command():

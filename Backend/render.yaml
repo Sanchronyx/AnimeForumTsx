@@ -6,7 +6,7 @@ services:
     buildCommand: "pip install -r requirements.txt"
     startCommand: "gunicorn run:app" 
     envVars:
-      - key: DATABASE_URL
-        value: postgresql://postgres:admin@localhost/anime
+      - key: SQLALCHEMY_DATABASE_URI
+        sync: false
       - key: SECRET_KEY
-        value: 6d0f3238e39a644d369b8cc399676c6fca4aabe5d97dcfcc912c0224a4663663
+        sync: false
